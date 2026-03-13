@@ -1,0 +1,78 @@
+<% layout("/layouts/boilerplate2") %>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<div class="flex justify-center items-center min-h-screen bg-gray-100">
+
+<form action="/signup" method="POST" class="bg-white p-8 rounded-xl shadow-md w-96 space-y-4">
+
+<h2 class="text-2xl font-bold text-center">Create Account</h2>
+
+<!-- Username -->
+<input name="username" placeholder="Username" required
+class="w-full border p-2 rounded">
+
+<!-- Email -->
+<input name="email" type="email" placeholder="Email" required
+class="w-full border p-2 rounded">
+
+<!-- Role -->
+<select name="role" id="roleSelect"
+class="w-full border p-2 rounded">
+<option value="publicUser">Public User</option>
+<option value="orgAdmin">Organization Admin</option>
+</select>
+
+<!-- Organization (Hidden by default) -->
+<div id="orgField" class="hidden">
+<input name="organization" placeholder="Organization Name"
+class="w-full border p-2 rounded">
+</div>
+
+<!-- Password -->
+<input type="password" name="password" placeholder="Password" required
+class="w-full border p-2 rounded">
+
+<!-- Submit -->
+<button class="w-full bg-black text-white py-2 rounded hover:bg-gray-800">
+Sign Up
+</button>
+
+<a href="/login" class="block text-center text-blue-600">
+Already have an account?
+</a>
+
+</form>
+
+</div>
+
+<script>
+
+const roleSelect = document.getElementById("roleSelect");
+const orgField = document.getElementById("orgField");
+
+roleSelect.addEventListener("change", function(){
+
+    if(this.value === "orgAdmin"){
+        orgField.classList.remove("hidden");
+    }else{
+        orgField.classList.add("hidden");
+    }
+
+});
+
+const orgInput = document.querySelector("input[name='organization']");
+
+roleSelect.addEventListener("change", function(){
+
+    if(this.value === "orgAdmin"){
+        orgField.classList.remove("hidden");
+        orgInput.required = true;
+    }else{
+        orgField.classList.add("hidden");
+        orgInput.required = false;
+    }
+
+});
+
+</script>

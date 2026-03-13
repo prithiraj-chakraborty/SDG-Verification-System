@@ -1,0 +1,41 @@
+<% layout("/layouts/boilerplate") %>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<div class="max-w-3xl mx-auto mt-10 bg-white shadow-lg rounded-xl p-8">
+
+<h2 class="text-2xl font-bold mb-6 text-center">
+Organization Profile
+</h2>
+
+<div class="space-y-3">
+
+<p><strong>Name:</strong> <%= org.name %></p>
+
+<p><strong>Type:</strong> <%= org.type %></p>
+
+<p><strong>State:</strong> <%= org.state %></p>
+
+<p><strong>District:</strong> <%= org.district %></p>
+
+<p><strong>Address:</strong> <%= org.address %></p>
+
+<p><strong>Contact:</strong> <%= org.contact %></p>
+
+<p><strong>Website:</strong> <%= org.website %></p>
+
+<p><strong>SDG Focus:</strong> <%= org.sdgFocus %></p>
+
+<p><strong>Description:</strong> <%= org.description %></p>
+
+</div>
+
+<div class="mt-6 text-center">
+
+<a href="/organization/edit" class="bg-black text-white px-6 py-2 rounded">
+Edit Profile
+</a>
+
+</div>
+
+</div>

@@ -1,0 +1,161 @@
+<% layout("/layouts/boilerplate") %>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<div class="max-w-6xl mx-auto mt-10">
+
+<h1 class="text-2xl font-bold mb-8 text-center">
+Reports Submitted by <%= org.name %>
+</h1>
+
+<% if(reports.length === 0){ %>
+
+<p class="text-center text-gray-500">
+No verified reports available.
+</p>
+
+<% } %>
+
+
+<div class="space-y-8">
+
+<% reports.forEach(report=>{ %>
+
+<div class="border rounded-xl p-6 shadow bg-white">
+
+<!-- Title -->
+
+<h2 class="text-xl font-bold mb-2">
+<%= report.title %>
+</h2>
+
+<!-- Description -->
+
+<p class="text-gray-600 mb-3">
+<%= report.description %>
+</p>
+
+<!-- Event Date -->
+
+<p class="text-sm text-gray-500 mb-4">
+Event Date: <%= report.eventDate.toDateString() %>
+</p>
+
+
+<!-- SDG Predictions -->
+
+<div class="mb-4">
+
+<strong>Predicted SDGs:</strong>
+
+<ul class="list-disc ml-6">
+
+<% report.predictedSDGs.forEach((sdg,i)=>{ %>
+
+<li>
+<%= sdg %>
+(<%= (report.confidenceScore[i]*100).toFixed(2) %>%)  
+</li>
+
+<% }) %>
+
+</ul>
+
+</div>
+
+
+<!-- PDF Report -->
+
+<div class="mb-4">
+
+<strong>Report PDF:</strong>
+
+<a 
+href="/<%= report.pdfPath %>" 
+target="_blank"
+class="text-blue-600 underline ml-2">
+
+View PDF
+
+</a>
+
+</div>
+
+
+<!-- Uploaded Image -->
+
+<div class="mb-4">
+
+<strong>Uploaded Image:</strong>
+
+<div class="mt-2">
+
+<img 
+src="/<%= report.imagePath %>" 
+class="w-80 rounded shadow"
+/>
+
+</div>
+
+</div>
+
+
+<!-- Image GPS Location -->
+
+<div class="mb-4">
+
+<strong>Image Location:</strong>
+
+<% if(report.imageLatitude && report.imageLongitude){ %>
+
+<a 
+href="https://www.google.com/maps?q=<%= report.imageLatitude %>,<%= report.imageLongitude %>" 
+target="_blank"
+class="text-blue-600 underline ml-2">
+
+View on Google Maps
+
+</a>
+
+<% } else { %>
+
+<span class="text-red-500">
+No GPS metadata found
+</span>
+
+<% } %>
+
+</div>
+
+
+<!-- Complaint Button -->
+
+<div class="mt-5">
+
+<% if(!report.complaintUsers.includes(currentUser._id)){ %>
+
+<form action="/reports/<%= report._id %>/complaint" method="POST">
+<button class="bg-red-500 text-white px-4 py-2 rounded">
+complaint Mismatch
+</button>
+</form>
+
+<% } else { %>
+
+<p class="text-red-500 font-semibold">
+You already reported this initiative
+</p>
+
+<% } %>
+
+</form>
+
+</div>
+
+</div>
+
+<% }) %>
+
+</div>
+
+</div>

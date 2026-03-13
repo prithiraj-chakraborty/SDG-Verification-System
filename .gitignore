@@ -1,0 +1,25 @@
+# Node
+node_modules/
+
+# Python
+venv/
+env/
+venv/
+ai-backend/venv/
+__pycache__/
+*.pyc
+node_modules/
+.env
+uploads/
+
+# ML Models
+*.pt
+*.bin
+*.h5
+
+# Upload files
+uploads/
+
+# OS files
+.DS_Store
+Thumbs.db

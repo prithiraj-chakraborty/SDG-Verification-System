@@ -1,0 +1,57 @@
+<script src="https://cdn.tailwindcss.com"></script>
+
+<nav class="bg-white shadow-sm">
+  <div class="max-w-[95%] mx-auto px-6 sm:px-8">
+    <div class="flex justify-between items-center h-16">
+
+      <!-- Left: Logo + links -->
+      <div class="flex items-center space-x-8">
+        <a href="/dashboard" class="flex items-center space-x-2">
+          <img src="/images/logo.png" class="w-10 h-10 rounded-lg object-cover">
+          <span class="text-2xl font-bold text-gray-800">VistAI</span>
+        </a>
+
+        <div class="hidden md:flex items-center space-x-6">
+
+          <a href="/reports" class="text-lg font-bold text-gray-700 hover:text-gray-900">
+            Reports
+          </a>
+
+          <a href="/leaderboard" class="text-lg font-bold text-gray-700 hover:text-gray-900">
+            Leaderboard
+          </a>
+          <% if(currentUser && currentUser.role === "orgAdmin"){ %>
+          <a href="/organization/setup" class="text-lg font-bold text-gray-700 hover:text-gray-900">
+            Organization Info
+          </a>
+          <% } %>
+
+          <!-- Only organization admin -->
+          <% if(currentUser && currentUser.role === "orgAdmin"){ %>
+          <a href="/initiatives/upload" class="text-lg font-bold text-green-600 hover:text-green-700">
+            Upload Report
+          </a>
+          <% } %>
+
+        </div>
+      </div>
+
+      <!-- Right: Profile -->
+      <div class="flex items-center space-x-4">
+
+        <% if(currentUser){ %>
+
+        <span class="text-gray-700 font-semibold">
+          <%= currentUser.organization || currentUser.username %>
+        </span>
+
+        <a href="/logout" class="px-4 py-2 bg-gray-900 text-white rounded-lg">
+          Logout
+        </a>
+
+        <% } %>
+
+      </div>
+    </div>
+  </div>
+</nav>

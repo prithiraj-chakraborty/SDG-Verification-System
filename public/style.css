@@ -1,0 +1,414 @@
+
+body{
+    background-color: #ebe0df !important;
+    font-family:  sans-serif !important;
+    overflow-x: hidden;
+}
+
+/* sign up and log in button on the header style in the navbar*/
+.dist a {
+  margin-left: 20px;
+  text-decoration: none;
+}
+.dist a:first-child {
+  margin-left: 0; /* remove margin from first link */
+}
+.dist a:hover{
+    font-weight:500;
+}
+
+.navbar{
+    background-color: white !important;
+    padding-top: 20px;
+}
+
+.card-img-top{
+    height:150px !important;
+    border-radius: 1rem !important;
+    width:100% !important;
+    /* object-fit: cover !important;  */
+}
+.posting-card{
+    border:none !important;
+    width:700px;
+    border-radius: 1rem !important;
+}
+.card-body p{
+    font-weight: 500;
+}
+.card a{
+    color:black !important;
+}
+/* for every posting the default anchor and card styling remove */
+.dec{
+    text-decoration: none !important;
+}
+
+
+/* Sticky wrapper to contain sticky behavior */
+.sticky-wrapper {
+  position: sticky;
+  top: 130px; /* Adjust as needed */
+  z-index: 1;
+}
+
+/* Optional: style the card itself */
+.showCard {
+  max-height: 700px;
+  width:90%;
+  overflow-y: auto;
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: white;
+}
+
+
+/* Scrollbar style on the home page  */
+.goof-bar {
+  width: 100vw;
+  height: 80px;
+  background-color: skyblue;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  font-weight: bold;
+}
+.card-img-overlay{
+    opacity: 2rem !important; 
+    color: blue;
+}
+#img-dash{
+    border-radius: 20px !important; 
+}
+
+.tool{
+    display: flex;
+    cursor: pointer;
+    width:fit-content;
+    margin-bottom: 0.4rem;
+    margin-left: 2rem;
+    padding-left: 15px;
+    color: #555;
+    font-size:larger;
+}
+
+.like:hover {
+    color: red;
+  }
+
+
+.btns{
+    display:flex;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+.menu-container {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+  }
+
+  .menu-btn {
+    border: none;
+    background: transparent;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 30px;
+    background-color: white;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    z-index: 99;
+    min-width: 100px;
+  }
+
+  .dropdown-menu button {
+    width: 100%;
+    padding: 6px 10px;
+    border: none;
+    background: none;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .dropdown-menu button:hover {
+    background-color: #f0f0f0;
+  }
+.menu-container {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+  }
+
+  .menu-btn {
+    border: none;
+    background: transparent;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 30px;
+    background-color: white;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    z-index: 99;
+    min-width: 100px;
+  }
+
+  .dropdown-menu button {
+    width: 100%;
+    padding: 6px 10px;
+    border: none;
+    background: none;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .dropdown-menu button:hover {
+    background-color: #f0f0f0;
+  }
+
+.comment{
+    padding-left: 100px;
+}
+.comment:hover{
+    font-weight:500;
+    color:black;
+}
+
+.form-control{
+  border-radius: 10px !important;
+}
+
+.commentCard p{
+  font-weight: 400 !important;
+  font-family:'Times New Roman', Times, serif!important; 
+  font-size:15px;
+  height:1rem !important;
+}
+
+.crad{
+  border:2px solid black !important;
+}
+.authorName{
+  padding-right: 2px;
+}
+
+.text-danger {
+  color: red;
+}
+
+
+/* Footer Section */
+/* ===================== */
+.site-footer {
+  background: rgba(0, 0, 0, 0.8);
+  color: #f5deb3;
+  padding: 60px 0 20px;
+  font-family: "Poppins", sans-serif;
+  animation: fadeInFooter 1.5s ease forwards;
+  margin-top: 80px;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 0 60px;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-section h3 {
+  color: #fff8dc;
+  margin-bottom: 20px;
+  border-left: 3px solid #4a2c0a;
+  padding-left: 10px;
+}
+
+.footer-section p,
+.footer-section a {
+  color: #f5f5dc;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-section a:hover {
+  color: #c5a14e;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+
+/* Logo beside VistAI */
+.logo-img {
+  height: 40px;
+  width: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .logo-img {
+    height: 30px;
+    width: 30px;
+  }
+
+  .navbar-brand span {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .w-10 {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  h1.text-2xl {
+    font-size: 1.25rem !important;
+  }
+}
+
+
+@keyframes fadeInFooter {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Adjust margins and paddings on smaller devices */
+@media (max-width: 768px) {
+  .posting-card {
+    max-width: 95%;
+    margin: 10px auto;
+  }
+
+  .card-body p {
+    font-size: 0.95rem;
+  }
+
+  .comment {
+    padding-left: 30px;
+  }
+
+  .tool {
+    margin-left: 1rem;
+    font-size: medium;
+  }
+
+  .showCard {
+    width: 100%;
+    max-height: none;
+  }
+
+  #img-dash {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* For very small screens (mobile under 480px) */
+@media (max-width: 480px) {
+  .posting-card {
+    padding: 10px;
+    border-radius: 0.8rem;
+  }
+
+  .card-img-top {
+    max-height: 200px;
+  }
+
+  .card-body p {
+    font-size: 0.9rem;
+  }
+
+  .tool {
+    font-size: 1rem;
+  }
+}
+
+
+/* ===== Responsive fix only for show.ejs ===== */
+
+/* For tablets and small devices (below 768px) */
+@media (max-width: 768px) {
+  .showCard {
+    width: 95% !important; /* expand a bit more on small screens */
+    margin: 0 auto !important;
+  }
+
+  .posting-card {
+    width: 95% !important; /* make the post card take more space */
+  }
+
+  .commentCard {
+    width: 95% !important; /* increase width for comment cards */
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .comment {
+    padding-left: 10px !important; /* reduce left padding */
+  }
+}
+
+/* For very small screens (below 480px) */
+@media (max-width: 480px) {
+  .showCard {
+    width: 100% !important;
+    max-height: none !important;
+  }
+
+  .posting-card {
+    width: 100% !important;
+  }
+
+  .commentCard {
+    width: 95% !important;
+  }
+
+  .comment {
+    padding-left: 5px !important;
+  }
+}

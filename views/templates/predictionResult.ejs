@@ -1,0 +1,145 @@
+<% layout("/layouts/boilerplate") %>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<div class="max-w-4xl mx-auto mt-10 bg-white shadow-lg rounded-xl p-8">
+
+<h2 class="text-2xl font-bold text-center mb-6">
+SDG Verification Result
+</h2>
+
+<!-- Date Verification -->
+<div class="mb-6 text-center">
+
+<% if(dateVerified){ %>
+
+<div class="bg-green-100 text-green-700 p-3 rounded font-semibold">
+Event Date Verified Successfully
+</div>
+
+<% } else { %>
+
+<div class="bg-red-100 text-red-700 p-3 rounded font-semibold">
+Event Date Mismatch – Not Verified
+</div>
+
+<% } %>
+
+</div>
+
+
+<!-- SDG Predictions -->
+<div class="mb-8">
+
+<h3 class="text-xl font-semibold mb-3">
+Predicted SDGs
+</h3>
+
+<table class="w-full border">
+
+<thead class="bg-gray-100">
+
+<tr>
+<th class="border p-2 text-left">SDG Goal</th>
+<th class="border p-2 text-left">Confidence Score</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<% prediction.predicted_sdgs.forEach(sdg => { %>
+
+<tr>
+
+<td class="border p-2">
+<%= sdg.label %>
+</td>
+
+<td class="border p-2">
+<%= (sdg.score * 100).toFixed(2) %> %
+</td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<!-- Image Location -->
+<div class="mb-6">
+
+<h3 class="text-xl font-semibold mb-3">
+Image Geo Location
+</h3>
+
+<% if(imageLocation){ %>
+
+<div class="bg-gray-100 p-4 rounded">
+
+<p><strong>Latitude:</strong> <%= imageLocation.latitude %></p>
+<p><strong>Longitude:</strong> <%= imageLocation.longitude %></p>
+
+<a 
+href="<%= imageLocation.googleMapsLink %>" 
+target="_blank"
+class="text-blue-600 underline">
+
+View on Google Maps
+
+</a>
+
+</div>
+
+<% } else { %>
+
+<div class="bg-red-100 text-red-700 p-3 rounded">
+No GPS metadata found in the uploaded image.
+</div>
+
+<% } %>
+
+</div>
+
+
+<!-- Final Verification Status -->
+
+<div class="text-center mt-8">
+
+<% if(imageLocation && dateVerified){ %>
+
+<div class="bg-green-200 text-green-800 p-4 rounded font-bold text-lg">
+Verified Initiative
+</div>
+
+<% } else { %>
+
+<div class="bg-red-200 text-red-800 p-4 rounded font-bold text-lg">
+Verification Failed
+</div>
+
+<% } %>
+
+</div>
+
+
+<!-- Back Button -->
+
+<div class="text-center mt-8">
+
+<a 
+href="/initiatives/upload"
+class="bg-black text-white px-6 py-2 rounded hover:bg-gray-800">
+
+Upload Another Initiative
+
+</a>
+
+</div>
+
+</div>

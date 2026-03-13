@@ -1,0 +1,21 @@
+const fs = require("fs");
+const pdfParse = require("pdf-parse");
+
+/**
+ * Extracts text from a PDF buffer using pdf-parse.
+ * @param {Buffer} pdfBuffer
+ * @returns {Promise<string>}
+ */
+async function extractTextFromPDF(pdfBuffer) {
+  try {
+    const data = await pdfParse(pdfBuffer);
+    return data.text;
+  } catch (err) {
+    console.error("❌ pdf-parse failed:", err.message);
+
+    // Optional: Return fallback message or empty string
+    return "";
+  }
+}
+
+module.exports = { extractTextFromPDF };

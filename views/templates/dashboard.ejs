@@ -1,0 +1,48 @@
+<% layout("/layouts/boilerplate") %>
+
+
+<section class="px-10 md:px-20 py-16">
+
+<div class="max-w-6xl mx-auto">
+
+<h1 class="text-4xl font-bold mb-6">
+Welcome to the SDG Verification Platform
+</h1>
+
+<p class="text-gray-600 mb-10">
+This platform enables organizations across West Bengal to submit and verify initiatives aligned with the United Nations Sustainable Development Goals.
+</p>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="bg-white shadow-md rounded-xl p-6">
+<h2 class="text-xl font-bold mb-2">View Initiatives</h2>
+<p class="text-gray-600 mb-4">
+Explore SDG initiatives submitted by organizations.
+</p>
+<a href="/reports" class="text-green-600 font-semibold">Browse Reports →</a>
+</div>
+
+<div class="bg-white shadow-md rounded-xl p-6">
+<h2 class="text-xl font-bold mb-2">Leaderboard</h2>
+<p class="text-gray-600 mb-4">
+See top organizations contributing to SDGs.
+</p>
+<a href="/leaderboard" class="text-green-600 font-semibold">View Rankings →</a>
+</div>
+
+<% if(user.role === "orgAdmin"){ %>
+<div class="bg-white shadow-md rounded-xl p-6">
+<h2 class="text-xl font-bold mb-2">Submit Initiative</h2>
+<p class="text-gray-600 mb-4">
+Upload SDG initiative reports and images for verification.
+</p>
+<a href="/initiatives/upload" class="text-green-600 font-semibold">Upload Report →</a>
+</div>
+<% } %>
+
+</div>
+
+</div>
+
+</section>

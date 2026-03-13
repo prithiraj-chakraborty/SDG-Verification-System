@@ -1,0 +1,114 @@
+<% layout("/layouts/boilerplate") %>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<div class="max-w-3xl mx-auto mt-10 bg-white shadow-lg rounded-xl p-8">
+
+<h2 class="text-2xl font-bold mb-6 text-center">
+Upload SDG Initiative
+</h2>
+
+<form action="/initiatives/upload" method="POST" enctype="multipart/form-data" class="space-y-5">
+
+<!-- Initiative Title -->
+<div>
+<label class="font-semibold">Initiative Title</label>
+<input 
+name="title"
+required
+placeholder="Example: Tree Plantation Drive"
+class="w-full border p-2 rounded">
+</div>
+
+<!-- Description -->
+<div>
+<label class="font-semibold">Description</label>
+<textarea
+name="description"
+required
+rows="4"
+placeholder="Describe the initiative"
+class="w-full border p-2 rounded"></textarea>
+</div>
+
+<!-- Location -->
+<div>
+<label class="font-semibold">Location of Initiative</label>
+<input
+name="location"
+required
+placeholder="Example: Kolkata"
+class="w-full border p-2 rounded">
+</div>
+
+<!-- SDG Goal -->
+<div>
+<label class="font-semibold">Select SDG Goal</label>
+
+<select name="sdgGoal" required class="w-full border p-2 rounded">
+
+<option value="">Choose SDG</option>
+
+<option value="1">SDG 1 - No Poverty</option>
+<option value="2">SDG 2 - Zero Hunger</option>
+<option value="3">SDG 3 - Good Health</option>
+<option value="4">SDG 4 - Quality Education</option>
+<option value="5">SDG 5 - Gender Equality</option>
+<option value="6">SDG 6 - Clean Water</option>
+<option value="7">SDG 7 - Clean Energy</option>
+<option value="8">SDG 8 - Decent Work</option>
+<option value="9">SDG 9 - Industry & Innovation</option>
+<option value="10">SDG 10 - Reduced Inequalities</option>
+<option value="11">SDG 11 - Sustainable Cities</option>
+<option value="12">SDG 12 - Responsible Consumption</option>
+<option value="13">SDG 13 - Climate Action</option>
+<option value="14">SDG 14 - Life Below Water</option>
+<option value="15">SDG 15 - Life on Land</option>
+<option value="16">SDG 16 - Peace & Justice</option>
+<option value="17">SDG 17 - Partnerships</option>
+
+</select>
+
+</div>
+
+<!-- PDF Upload -->
+<div>
+<label class="font-semibold">Upload Initiative Report (PDF)</label>
+
+<input
+type="file"
+name="report"
+accept=".pdf"
+required
+class="w-full border p-2 rounded">
+</div>
+
+<!-- Geo Tagged Image -->
+<div>
+<label class="font-semibold">Upload Geo-tagged Image</label>
+
+<input
+type="file"
+name="image"
+accept="image/*"
+required
+class="w-full border p-2 rounded">
+
+<p class="text-sm text-gray-500 mt-1">
+Image must contain GPS metadata for verification
+</p>
+
+</div>
+
+<!-- Submit -->
+<div class="text-center">
+
+<button class="bg-black text-white px-6 py-2 rounded hover:bg-gray-800">
+Upload Initiative
+</button>
+
+</div>
+
+</form>
+
+</div>

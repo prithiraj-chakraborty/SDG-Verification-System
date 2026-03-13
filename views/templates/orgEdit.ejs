@@ -1,0 +1,37 @@
+<% layout("/layouts/boilerplate") %>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<div class="max-w-3xl mx-auto mt-10 bg-white shadow-lg rounded-xl p-8">
+
+<h2 class="text-2xl font-bold mb-6 text-center">
+Edit Organization
+</h2>
+
+<form action="/organization/update" method="POST" class="space-y-4">
+
+<input type="text" name="name" value="<%= org.name %>" class="w-full border p-2 rounded">
+
+<input type="text" name="type" value="<%= org.type %>" class="w-full border p-2 rounded">
+
+<input type="text" name="state" value="<%= org.state %>" class="w-full border p-2 rounded">
+
+<input type="text" name="district" value="<%= org.district %>" class="w-full border p-2 rounded">
+
+<input type="text" name="address" value="<%= org.address %>" class="w-full border p-2 rounded">
+
+<input type="text" name="contact" value="<%= org.contact %>" class="w-full border p-2 rounded">
+
+<input type="text" name="website" value="<%= org.website %>" class="w-full border p-2 rounded">
+
+<input type="text" name="sdgFocus" value="<%= org.sdgFocus %>" class="w-full border p-2 rounded">
+
+<textarea name="description" class="w-full border p-2 rounded"><%= org.description %></textarea>
+
+<button class="bg-black text-white px-6 py-2 rounded">
+Update
+</button>
+
+</form>
+
+</div>

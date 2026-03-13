@@ -1,0 +1,51 @@
+<% layout("/layouts/boilerplate2") %>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+<!-- Main Section -->
+<section class="flex flex-col-reverse md:flex-row items-center justify-between px-10 md:px-20 py-16">
+    
+  <!-- Left Content -->
+  <div class="max-w-lg space-y-6">
+
+    <div class="inline-block bg-green-100 text-green-700 font-semibold px-4 py-1 rounded-full text-sm shadow-sm">
+      🌍 SDG Impact Verification Platform
+    </div>
+
+    <h2 class="text-4xl md:text-5xl font-extrabold leading-tight">
+      Verify Your Impact.<br>
+      Align With Global Goals.
+    </h2>
+
+    <p class="text-lg text-gray-600">
+      Our platform helps organizations, institutes, and communities verify and measure their contributions to the United Nations Sustainable Development Goals (SDGs).  
+      Upload your initiatives, validate your work, and showcase real impact.
+    </p>
+
+    <div class="flex items-center space-x-2">
+      <img src="https://randomuser.me/api/portraits/men/1.jpg" class="w-10 h-10 rounded-full border-2 border-white shadow" />
+      <img src="https://randomuser.me/api/portraits/women/2.jpg" class="w-10 h-10 rounded-full border-2 border-white shadow" />
+      <img src="https://randomuser.me/api/portraits/men/3.jpg" class="w-10 h-10 rounded-full border-2 border-white shadow" />
+      <img src="https://randomuser.me/api/portraits/women/4.jpg" class="w-10 h-10 rounded-full border-2 border-white shadow" />
+      <span class="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">
+        Trusted by Organizations
+      </span>
+    </div>
+
+    <a href="/dashboard" class="inline-block mt-6 bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800 transition font-medium">
+      Submit Initiative for Verification
+    </a>
+
+  </div>
+
+  <!-- Right Illustration -->
+  <div class="w-full md:w-1/2 flex justify-center mb-10 md:mb-0">
+    <img src="/images/sdgHackathon.png" alt="SDG Verification" class="w-3/4 md:w-2/3 rounded-xl shadow-lg" />
+  </div>
+
+</section>
+
+<script src="/js/formValidationScript.js"></script>
+
+</body>
